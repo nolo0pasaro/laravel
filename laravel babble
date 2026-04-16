@@ -1,0 +1,86 @@
+<?php
+
+function dano($damage, $bonus) {
+  return ($damage + $bonus);
+
+}
+
+function vida($hp, $total) {
+  return ($hp - $total);
+}
+
+function playerHP($pHP, $total)
+  return ($pHP, $total)
+
+dasido
+
+
+Route::get('/luta/{damage}/{bonus}/{hp}/{pHP}', function($damage, $bonus, $hp, $pHP){
+  $total = dano($damage, $bonus);
+  $EhpAtu = vida($hp, $total);
+  $pHPAtu = vida($pHP, $total);
+
+  $crit = "";
+  if ($total > 10) {
+  $crit = " (CRÍTICO!)";
+
+    if ($total < 10) {
+  $crit = " (nao critico!)";
+}
+
+  if ($hpAtu <= 0) {
+    return "Morreu! Vida atual é: $hpAtu, o dano total foi $total$crit";
+  }
+  else {
+    return "vida atual: $hpAtu, o dano foi $total$crit";
+  });
+
+
+}
+ );
+Route::get('/ataque/{damage}/{bonus}/{hp}', function($damage, $bonus, $hp) {
+  $total = dano($damage, $bonus);
+  $hpAtu = vida($hp, $total);
+  $crit = "";
+
+  if ($total > 10) {
+  $crit = " (CRÍTICO!)";
+}
+
+  if ($hpAtu <= 0) {
+    return "Morreu! Vida atual é: $hpAtu, o dano total foi $total$crit";
+  }
+  else {
+    return "vida atual: $hpAtu, o dano foi $total$crit";
+  }
+});
+
+
+Route::get('/dano/{damage}/{bonus}', function ($damage, $bonus) {
+
+  $total  = dano($damage,$bonus);
+
+  if ($total > 10) {
+    return "DANO CRITICO total: $total ";
+  }
+  else {
+    return "dano total: $total ";
+  }
+
+});
+
+
+function testes($test) {
+  return $test;
+
+}
+
+function nome($meunome , $idade, $test) {
+  return "meu nome é ".$meunome." e tenho ".$idade." anos ".testes($test);
+}
+
+Route::get('/nome/{meunome}/{idade}/{test}', function ($meunome, $idade, $test) {
+  return nome($meunome, $idade, $test);
+
+});
+
